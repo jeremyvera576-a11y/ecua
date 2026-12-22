@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vive la Aventura - Turismo Ecuador</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <header class="navbar">
+    <div class="imagenes/logo" onclick="cambiarVista('inicio')" style="cursor:pointer;">
+      ⛰️ Vive la Aventura
+    </div>
+    <nav>
+      <a href="#" class="nav-link activo" onclick="cambiarVista('inicio', this)">Inicio</a>
+      <a href="#" class="nav-link" onclick="cambiarVista('lugares', this)">15 Lugares</a>
+      <a href="#" class="nav-link" onclick="cambiarVista('actividades', this)">15 Atracciones</a>
+      <a href="#" class="nav-link" onclick="cambiarVista('galeria', this)">Galería</a>
+      <a href="#" class="nav-link" onclick="cambiarVista('registro', this)">Registrarse</a>
+      <a href="#" class="btn-login" onclick="cambiarVista('login', this)">Iniciar sesión</a>
+    </nav>
+  </header>
+
+  <!-- ==================== VISTA 1: INICIO ==================== -->
+  <main id="vista-inicio" class="vista activa">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>DESCUBRE, DISFRUTA Y<br><span>VIVE ECUADOR</span></h1>
+        <p>¡Prepárate para vivir una experiencia extraordinaria! Descubre 15 destinos fascinantes y disfruta de 15 emocionantes atracciones extremas llenas de adrenalina, diversión y aventura. Un mundo de experiencias increíbles te espera en un solo lugar. ¡Atrévete a explorar, desafiar tus límites y crear recuerdos inolvidables!</p>
+        <div class="hero-buttons">
+          <button class="btn-primary" onclick="cambiarVista('lugares')">🏆 Ver 15 Lugares</button>
+          <button class="btn-secondary" onclick="cambiarVista('actividades')">🎢 Ver 15 Atracciones</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>📍 DESTINOS DESTACADOS</h2>
+      <div class="grid-cards" id="grid-destacados">
+        <!-- Se llenan automáticamente los primeros 5 lugares -->
+      </div>
+      <div style="text-align: center; margin-top: 25px;">
+        <button class="btn-primary" style="padding: 12px 25px;" onclick="cambiarVista('lugares')">Ver los 15 lugares completos ➔</button>
+      </div>
+    </section>
+
+    <section class="experiencias">
+      <h2>🏆 VIVE NUEVAS EXPERIENCIAS</h2>
+      <div class="grid-experiencias">
+        <div class="exp-item" onclick="cambiarVista('lugares')" style="cursor:pointer;">
+          <div class="icon-circle green">🥾</div>
+          <h4>15 Destinos</h4>
+          <p>Costa, Sierra, Amazonía y Galápagos.</p>
+        </div>
+        <div class="exp-item" onclick="cambiarVista('actividades')" style="cursor:pointer;">
+          <div class="icon-circle yellow">🎢</div>
+          <h4>15 Atracciones</h4>
+          <p>Columpios extremos, canopy, rafting y parques.</p>
+        </div>
+        <div class="exp-item" onclick="cambiarVista('galeria')" style="cursor:pointer;">
+          <div class="icon-circle blue">📷</div>
+          <h4>Fotografía</h4>
+          <p>Captura los mejores momentos de tus viajes.</p>
+        </div>
+        <div class="exp-item" onclick="cambiarVista('registro')" style="cursor:pointer;">
+          <div class="icon-circle orange">🔥</div>
+          <h4>Reservas</h4>
+          <p>Únete y planifica tu próxima ruta hoy mismo.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VISTA 2: 15 LUGARES TURÍSTICOS ==================== -->
+  <section id="vista-lugares" class="vista container">
+    <div class="header-seccion">
+      <h2>📍 15 LUGARES INCREÍBLES DEL ECUADOR</h2>
+      <p>Haz clic en <strong>"Ver información"</strong> en cualquier destino para conocer su clima, ubicación, precios y actividades.</p>
+    </div>
+
+    <div class="grid-cards" id="grid-todos-lugares">
+      <!-- Aquí JavaScript cargará los 15 lugares -->
+    </div>
+  </section>
+
+  <!-- ==================== VISTA 3: 15 JUEGOS DE ATRACCIÓN ==================== -->
+  <section id="vista-actividades" class="vista container">
+    <div class="header-seccion">
+      <h2>🎢 15 JUEGOS DE ATRACCIÓN Y AVENTURA</h2>
+      <p>Desde columpios al vacío hasta montañas rusas y deportes extremos. Presiona <strong>"Ver detalles"</strong> para conocer requisitos y precios.</p>
+    </div>
+
+    <div class="grid-cards" id="grid-todas-atracciones">
+      <!-- Aquí JavaScript cargará los 15 juegos de atracción -->
+    </div>
+  </section>
+
+  <!-- ==================== VISTA 4: GALERÍA ==================== -->
+  <section id="vista-galeria" class="vista container">
+    <div class="header-seccion">
+      <h2>🖼️ GALERÍA DE VIAJEROS Y ATRACCIONES</h2>
+      <p>Un vistazo visual a las maravillas naturales y parques de diversión del país.</p>
+    </div>
+    <div class="galeria-full-grid" id="grid-galeria-completa">
+      <!-- Se llena automáticamente con las imágenes -->
+    </div>
+  </section>
+
+  <!-- ==================== VISTA 5: REGISTRARSE ==================== -->
+  <section id="vista-registro" class="vista container">
+    <div class="auth-container">
+      <div class="registro-card">
+        <h3>👤 ÚNETE A LA AVENTURA</h3>
+        <p>Crea tu cuenta para reservar tours a los 15 destinos o entradas a las atracciones.</p>
+        <form id="registroForm">
+          <input type="text" id="reg-nombre" placeholder="👤 Nombre completo" required>
+          <input type="email" placeholder="✉️ Correo electrónico" required>
+          <input type="text" placeholder="👤 Nombre de usuario" required>
+          <input type="password" placeholder="🔒 Contraseña" required>
+          <button type="submit" class="btn-primary full-width">Registrarme ahora</button>
+        </form>
+        <p class="auth-switch">¿Ya tienes cuenta? <a href="#" onclick="cambiarVista('login')">Inicia sesión aquí</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VISTA 6: INICIAR SESIÓN ==================== -->
+  <section id="vista-login" class="vista container">
+    <div class="auth-container">
+      <div class="registro-card">
+        <h3>🔐 INICIAR SESIÓN</h3>
+        <p>Ingresa tus datos para gestionar tus reservas y entradas.</p>
+        <form id="loginForm">
+          <input type="text" id="login-usuario" placeholder="👤 Usuario o Correo" required>
+          <input type="password" placeholder="🔒 Contraseña" required>
+          <button type="submit" class="btn-primary full-width">Entrar a mi cuenta</button>
+        </form>
+        <p class="auth-switch">¿No tienes cuenta? <a href="#" onclick="cambiarVista('registro')">Regístrate gratis</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VENTANA MODAL EMERGENTE PARA VER DETALLES DE CUALQUIER LUGAR O ATRACCIÓN -->
+  <div id="modal-info" class="modal-fondo oculto" onclick="cerrarModal(event)">
+    <div class="modal-caja" onclick="event.stopPropagation()">
+      <button class="modal-cerrar-x" onclick="cerrarModal()">✖</button>
+      <img id="modal-img" src="" alt="Imagen detalle">
+      <div class="modal-cuerpo">
+        <span id="modal-categoria" class="badge">Categoría</span>
+        <h3 id="modal-titulo">Título</h3>
+        <p id="modal-desc">Descripción</p>
+        <ul id="modal-lista"></ul>
+        <div class="modal-acciones">
+          <button class="btn-primary" onclick="irAReservar()">🎟️ Reservar ahora</button>
+          <button class="btn-cerrar" onclick="cerrarModal()">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 Vive la Aventura - Turismo Ecuador | 15 Destinos & 15 Atracciones</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
